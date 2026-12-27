@@ -1,0 +1,26 @@
+{% extends "h1b/base.html" %}
+{% load humanize %}
+{% block title %}Compare titles · H-1B salary explorer{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold">Compare two job titles</h1>
+<form method="get" class="row g-2 align-items-end mb-4">
+  <div class="col-sm-5"><label class="form-label" for="a">First</label><select class="form-select" id="a" name="a">{% for q in queries %}<option value="{{ q.pk }}" {% if chosen.0.pk == q.pk %}selected{% endif %}>{{ q.job }} · {{ q.year }}</option>{% endfor %}</select></div>
+  <div class="col-sm-5"><label class="form-label" for="b">Second</label><select class="form-select" id="b" name="b">{% for q in queries %}<option value="{{ q.pk }}" {% if chosen.1.pk == q.pk %}selected{% endif %}>{{ q.job }} · {{ q.year }}</option>{% endfor %}</select></div>
+  <div class="col-sm-2"><button class="btn btn-primary w-100">Compare</button></div>
+</form>
+{% if columns %}
+  {% if difference %}<p class="fs-5" role="status">The second median is <strong>{{ difference.percent }}% {% if difference.higher %}higher{% else %}lower{% endif %}</strong> than the first.</p>{% endif %}
+  <table class="table bg-body">
+    <thead><tr><th scope="col">US dollars a year</th>{% for c in columns %}<th scope="col" class="text-end text-capitalize">{{ c.query.job }} · {{ c.query.year }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><th scope="row">Filings</th>{% for c in columns %}<td class="text-end">{{ c.summary.filings|intcomma }}</td>{% endfor %}</tr>
+      <tr><th scope="row">Lower quarter</th>{% for c in columns %}<td class="text-end">{{ c.summary.p25|floatformat:0|intcomma }}</td>{% endfor %}</tr>
+      <tr><th scope="row">Median</th>{% for c in columns %}<td class="text-end">{{ c.summary.median|floatformat:0|intcomma }}</td>{% endfor %}</tr>
+      <tr><th scope="row">Upper quarter</th>{% for c in columns %}<td class="text-end">{{ c.summary.p75|floatformat:0|intcomma }}</td>{% endfor %}</tr>
+      <tr><th scope="row">Top tenth from</th>{% for c in columns %}<td class="text-end">{{ c.summary.p90|floatformat:0|intcomma }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+{% else %}
+  <p class="text-body-secondary">Choose two fetched titles.</p>
+{% endif %}
+{% endblock %}

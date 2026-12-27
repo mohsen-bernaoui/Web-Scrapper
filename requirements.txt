@@ -1,0 +1,7 @@
+Django==6.1.4
+django-cockroachdb==6.1.1
+psycopg[binary]==3.3.11
+beautifulsoup4==4.15.0
+requests==2.34.2
+gunicorn==27.0.1
+whitenoise==6.12.0

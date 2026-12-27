@@ -1,0 +1,29 @@
+{% extends "h1b/base.html" %}
+{% load humanize %}
+{% block content %}
+<h1 class="display-6 fw-bold">What do US employers declare they pay?</h1>
+<p class="lead text-body-secondary">Fetch a job title and year to see the range, who files most and where your offer sits.</p>
+
+<form method="post" class="card card-body mb-4">
+  {% csrf_token %}
+  <div class="row g-3 align-items-end">
+    <div class="col-sm-6"><label class="form-label" for="{{ form.job.id_for_label }}">Job title</label>{{ form.job }}</div>
+    <div class="col-sm-3"><label class="form-label" for="{{ form.year.id_for_label }}">Year</label>{{ form.year }}</div>
+    <div class="col-sm-3"><button class="btn btn-primary w-100">Fetch filings</button></div>
+  </div>
+  {% for field in form %}{% for error in field.errors %}<div class="text-danger mt-2">{{ field.label }}: {{ error }}</div>{% endfor %}{% endfor %}
+  <div class="form-text">One polite request to h1bdata.info, at most once a day for the same title and year.</div>
+</form>
+
+<h2 class="h5">Fetched so far</h2>
+<div class="list-group">
+  {% for query in queries %}
+    <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between gap-2" href="{% url 'query' query.pk %}">
+      <span class="text-capitalize fw-semibold">{{ query.job }} · {{ query.year }}</span>
+      <span class="text-body-secondary">{% if query.error %}<span class="text-danger">{{ query.error }}</span>{% else %}{{ query.total|intcomma }} filing{{ query.total|pluralize }}, {{ query.fetched_at|naturaltime }}{% endif %}</span>
+    </a>
+  {% empty %}
+    <p class="text-body-secondary">Nothing fetched yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

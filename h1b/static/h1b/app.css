@@ -1,0 +1,7 @@
+.chart { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; height: 13rem; overflow-x: auto; }
+.chart li { flex: 1 0 2.6rem; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; }
+.chart .bar { grid-row: 2; align-self: end; width: 80%; min-height: 1px; background: var(--bs-primary); border-radius: 4px 4px 0 0; }
+.chart .value, .chart .label { font-size: .75rem; color: var(--bs-secondary-color); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+/* Bootstrap's link blue falls just under 4.5:1 on the grey page background. */
+body { --bs-link-color-rgb: 10, 88, 202; }

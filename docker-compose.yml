@@ -1,0 +1,30 @@
+# A local tool: no sign-in and an insecure single database node, so it only listens on this machine.
+services:
+  db:
+    image: cockroachdb/cockroach:latest-v25.4
+    # Docker on a laptop can let its clock drift after sleep; one node has nobody to disagree with.
+    command: start-single-node --insecure --max-offset=2s
+    environment:
+      COCKROACH_DATABASE: h1b
+    ports:
+      - "127.0.0.1:26258:26257"
+    volumes:
+      - data:/cockroach/cockroach-data
+    healthcheck:
+      test: ["CMD", "cockroach", "sql", "--insecure", "-d", "h1b", "-e", "select 1"]
+      interval: 5s
+      retries: 30
+
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DEMO: ${DEMO:-1}
+    ports:
+      - "127.0.0.1:8096:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  data:

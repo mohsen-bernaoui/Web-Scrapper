@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}H-1B salary explorer{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'h1b/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'h1b/app.css' %}">
+</head>
+<body class="bg-body-tertiary">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <nav class="navbar bg-body border-bottom" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}">H-1B salary explorer</a>
+      <a class="nav-link" href="{% url 'compare' %}">Compare titles</a>
+    </div>
+  </nav>
+  <main id="main" class="container py-4">
+    {% for message in messages %}<div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container pb-4 text-body-secondary small">
+    Figures are what employers declared on US visa applications, as published at h1bdata.info. They are base pay only.
+  </footer>
+</body>
+</html>
