@@ -9,3 +9,6 @@ body { --bs-link-color-rgb: 10, 88, 202; }
 /* Employer names can be longer than a phone is wide. */
 .wrap tr > :first-child { overflow-wrap: anywhere; }
 .wrap .text-end { white-space: nowrap; }
+
+/* Shown over the page, so focusing it does not push everything down. */
+.visually-hidden-focusable:focus { position: absolute; top: .5rem; left: .5rem; z-index: 1080; padding: .5rem 1rem; background: var(--bs-body-bg); }
