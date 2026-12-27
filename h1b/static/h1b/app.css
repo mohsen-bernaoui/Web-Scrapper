@@ -5,3 +5,7 @@
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
 /* Bootstrap's link blue falls just under 4.5:1 on the grey page background. */
 body { --bs-link-color-rgb: 10, 88, 202; }
+
+/* Employer names can be longer than a phone is wide. */
+.wrap tr > :first-child { overflow-wrap: anywhere; }
+.wrap .text-end { white-space: nowrap; }

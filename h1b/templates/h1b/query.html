@@ -38,11 +38,11 @@
 
 <div class="row g-4 mb-4">
   <section class="col-lg-6"><h2 class="h5">Who files most</h2>
-    <table class="table table-sm"><thead><tr><th>Employer</th><th class="text-end">Filings</th><th class="text-end">Median</th></tr></thead>
+    <table class="table table-sm wrap"><thead><tr><th>Employer</th><th class="text-end">Filings</th><th class="text-end">Median</th></tr></thead>
     <tbody>{% for r in employers %}<tr><th scope="row" class="fw-normal">{{ r.label }}</th><td class="text-end">{{ r.filings|intcomma }}</td><td class="text-end">${{ r.median|floatformat:0|intcomma }}</td></tr>{% endfor %}</tbody></table>
   </section>
   <section class="col-lg-6"><h2 class="h5">Where</h2>
-    <table class="table table-sm"><thead><tr><th>City</th><th class="text-end">Filings</th><th class="text-end">Median</th></tr></thead>
+    <table class="table table-sm wrap"><thead><tr><th>City</th><th class="text-end">Filings</th><th class="text-end">Median</th></tr></thead>
     <tbody>{% for r in cities %}<tr><th scope="row" class="fw-normal">{{ r.label }}</th><td class="text-end">{{ r.filings|intcomma }}</td><td class="text-end">${{ r.median|floatformat:0|intcomma }}</td></tr>{% endfor %}</tbody></table>
   </section>
 </div>
