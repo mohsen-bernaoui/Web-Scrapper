@@ -3,8 +3,11 @@
 {% block title %}{{ query }} · H-1B salary explorer{% endblock %}
 {% block content %}
 <h1 class="h2 fw-bold text-capitalize">{{ query.job }} · {{ query.year }}</h1>
+{% if query.error %}
+  <div class="alert alert-danger" role="alert">The last fetch failed: {{ query.error }} <a href="{% url 'home' %}">Try again</a>{% if summary.filings %}. The figures below are from the fetch before it{% endif %}.</div>
+{% endif %}
 {% if not summary.filings %}
-  <p>No filings were found for this title and year.</p>
+  {% if not query.error %}<p>No filings were found for this title and year.</p>{% endif %}
 {% else %}
 <p class="text-body-secondary">{{ summary.filings|intcomma }} filings. Salaries are US dollars per year.</p>
 
