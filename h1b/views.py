@@ -30,10 +30,10 @@ def home(request):
 
 def _filings(request, query):
     filings = query.filings.order_by("-salary", "employer")
-    employer = request.GET.get("employer", "").strip()[:100]
+    employer = request.GET.get("employer", "").replace("\x00", "").strip()[:100]
     if employer:
         filings = filings.filter(employer__icontains=employer)
-    state = request.GET.get("state", "").strip().upper()[:2]
+    state = request.GET.get("state", "").replace("\x00", "").strip().upper()[:2]
     if state:
         filings = filings.filter(state=state)
     return filings
@@ -41,7 +41,7 @@ def _filings(request, query):
 
 def _offer(request):
     raw = request.GET.get("offer", "").replace(",", "").strip()
-    return int(raw) if raw.isdigit() and len(raw) < 10 else None
+    return int(raw) if raw.isdecimal() and len(raw) < 10 else None
 
 
 @require_GET
@@ -70,7 +70,7 @@ def compare(request):
     chosen = []
     for name in ("a", "b"):
         value = request.GET.get(name, "")
-        query = queries.filter(pk=value).first() if value.isdigit() else None
+        query = queries.filter(pk=value).first() if value.isdecimal() else None
         chosen.append(query)
     columns = [{"query": q, "summary": stats.summary(q)} for q in chosen] if all(chosen) else None
     difference = None

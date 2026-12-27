@@ -110,3 +110,20 @@ class PageTests(TestCase):
         self.assertContains(self.client.get("/compare/", {"a": first.pk, "b": second.pk}), "50% lower")
         self.assertIn("'=CMD", self.client.get(f"/queries/{second.pk}/export.csv").content.decode())
         self.assertEqual(self.client.get("/compare/", {"a": "x", "b": ""}).status_code, 200)
+
+
+class HostileRequestTests(TestCase):
+    def test_odd_query_strings_are_not_server_errors(self):
+        query = Query.objects.create(job="data scientist", year=2025)
+        query.filings.create(case_number="A-1", employer="ALPHA", job_title="Dev",
+                              salary=100000, city="SEATTLE", state="WA")
+        base = f"/queries/{query.pk}/"
+        for url in (
+            base + "?employer=%00", base + "?state=%00", base + "?offer=%C2%B2", base + "?page=%C2%B2",
+            base + "?offer=" + "9" * 400, base + "export.csv?employer=a%00b",
+            "/compare/?a=%C2%B2&b=%00", f"/compare/?a={query.pk}&b=99999999999999999999",
+        ):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_a_salary_cell_with_odd_digits_is_skipped(self):
+        self.assertEqual(len(parse(page(row("A-1", "ALPHA", "100,000"), row("A-2", "BETA", "²²²²²")))), 1)

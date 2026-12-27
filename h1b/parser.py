@@ -31,7 +31,7 @@ def _day(text):
 
 
 def parse(html):
-    table = BeautifulSoup(html, "html.parser", parse_only=SoupStrainer("table", id="myTable")).find("table")
+    table = BeautifulSoup(html.replace("\x00", ""), "html.parser", parse_only=SoupStrainer("table", id="myTable")).find("table")
     if table is None or table.find("tbody") is None:
         raise LayoutChanged("The page has no results table. The site may have changed.")
     rows = []
@@ -42,7 +42,7 @@ def parse(html):
         employer, title, pay, place, submitted, start = (c.get_text(" ", strip=True) for c in cells[:6])
         digits = pay.replace(",", "").split(".")[0]
         # Hourly figures and typing mistakes would distort yearly statistics.
-        if not digits.isdigit() or not 10_000 <= int(digits) <= 5_000_000:
+        if not digits.isdecimal() or not 10_000 <= int(digits) <= 5_000_000:
             continue
         city, _, state = place.rpartition(",")
         link = cells[2].find("a", href=True)
