@@ -15,6 +15,15 @@ class FetchForm(forms.Form):
         self.fields["year"].initial = this_year - 1
         self.fields["year"].min_value, self.fields["year"].max_value = 2012, this_year + 1
 
+    def is_valid(self):
+        valid = super().is_valid()
+        if not valid:
+            # Put the cursor on the first field to correct, so its message is read out.
+            name = next((n for n in self.errors if n in self.fields), None)
+            if name:
+                self.fields[name].widget.attrs["autofocus"] = True
+        return valid
+
     def clean_year(self):
         year = self.cleaned_data["year"]
         if not 2012 <= year <= timezone.now().year + 1:

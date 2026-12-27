@@ -127,3 +127,11 @@ class HostileRequestTests(TestCase):
 
     def test_a_salary_cell_with_odd_digits_is_skipped(self):
         self.assertEqual(len(parse(page(row("A-1", "ALPHA", "100,000"), row("A-2", "BETA", "²²²²²")))), 1)
+
+
+class FormErrorTests(TestCase):
+    def test_a_refused_field_is_tied_to_its_message(self):
+        page = self.client.post("/", {"job": "", "year": "2025"}).content.decode()
+        self.assertIn('aria-describedby="id_job_error"', page)
+        self.assertIn('id="id_job_error"', page)
+        self.assertIn("autofocus", page)
